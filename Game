@@ -1,0 +1,62 @@
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTubers Girls vs Boys</title>
+<style>
+body{font-family:Arial;text-align:center;background:linear-gradient(135deg,#ffd6eb,#e5d8ff);padding:15px;color:#54234b}
+.card{background:white;padding:20px;border-radius:20px;margin:15px auto;max-width:500px}
+button{padding:12px;margin:6px;border:0;border-radius:12px;background:#ff80bd;color:white;font-weight:bold}
+h1{color:#d63384}
+</style>
+</head>
+<body>
+<h1>🎀 YouTubers Girls vs Boys 🏆</h1>
+<p>Who will become the ultimate champions?</p>
+<div class="card">
+<h2>👑 GIRLS TEAM</h2>
+<p>Niswomen • Zain • Urmila • Guthame • Ruchika</p>
+<h2>🔥 BOYS TEAM</h2>
+<p>Mythpat • GamerFleet • Triggered Insaan • Abuday</p>
+</div>
+<div class="card">
+<h2 id="round">Round 1</h2>
+<h3 id="question">Who is famous for gaming videos?</h3>
+<button onclick="answer('Girls')">Girls answer</button>
+<button onclick="answer('Boys')">Boys answer</button>
+<p id="result">Choose a team!</p>
+<p id="score">Girls: 0 | Boys: 0</p>
+<button onclick="next()">Next question ➡️</button>
+</div>
+<script>
+let questions=[
+"Who is famous for gaming videos?",
+"Who makes funny challenge videos?",
+"Who would laugh first in a funny challenge?",
+"Who is the ultimate gaming champion?",
+"Who would win a comedy battle?",
+"Who will become the ultimate champions?"
+];
+let i=0,g=0,b=0;
+function answer(team){
+if(team==="Girls")g++;
+else b++;
+document.getElementById("result").innerText=team+" team gets 1 point! 🎉";
+document.getElementById("score").innerText="Girls: "+g+" | Boys: "+b;
+}
+function next(){
+i++;
+if(i>=questions.length){
+document.getElementById("round").innerText="🏆 FINAL RESULT";
+document.getElementById("question").innerText=g>b?"Girls are the champions! 👑":b>g?"Boys are the champions! 🔥":"It's a tie! 🤝";
+document.getElementById("result").innerText="Game over!";
+return;
+}
+document.getElementById("round").innerText="Round "+(i+1);
+document.getElementById("question").innerText=questions[i];
+document.getElementById("result").innerText="Choose a team!";
+}
+</script>
+</body>
+</html>
